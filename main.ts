@@ -1,6 +1,9 @@
-// Writes one excuse sentence (19 words) to entry.txt.
-import { mkdirSync, writeFileSync } from 'node:fs';
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
-const entry = 'Sorry, I was preparing so thoroughly for the meeting that I accidentally attended it entirely in my head.\n';
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, entry, 'utf8');
+// One excuse, delivered late but with total confidence.
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const excuse =
+  "Sorry, I attended it so confidently in my head that my body never received the invitation.";
+
+mkdirSync(targetDir, { recursive: true });
+writeFileSync(`${targetDir}/entry.txt`, `${excuse}\n`, "utf8");
